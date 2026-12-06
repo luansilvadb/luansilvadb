@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "17 6 * * *" # daily, 03:17 in America/Sao_Paulo
   workflow_dispatch:
+  repository_dispatch: # on-demand refresh: POST /repos/{owner}/{repo}/dispatches {"event_type":"refresh-dashboard"}
+    types: [refresh-dashboard]
   push:
     branches: [master]
     paths:
