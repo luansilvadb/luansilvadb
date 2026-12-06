@@ -1,6 +1,8 @@
 // Generates dashboard/dashboard-{dark,light}.svg from the token owner's GitHub activity.
-// No dependencies. Env: GH_TOKEN (required), TIMEZONE (IANA, default UTC), OUT_DIR (default dashboard).
-import { mkdir, writeFile } from "node:fs/promises";
+// No dependencies. Env: GH_TOKEN (required), TIMEZONE (IANA, default UTC), OUT_DIR (default dashboard),
+// README (default README.md; set to "" to skip the cache-busting rewrite).
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const TOKEN = process.env.GH_TOKEN;
@@ -398,7 +400,23 @@ ${parts.join("\n")}
 
 const data = await fetchData();
 await mkdir(OUT_DIR, { recursive: true });
-for (const theme of ["dark", "light"]) await writeFile(join(OUT_DIR, `dashboard-${theme}.svg`), render(data, theme));
+const svgs = {};
+for (const theme of ["dark", "light"]) {
+  svgs[theme] = render(data, theme);
+  await writeFile(join(OUT_DIR, `dashboard-${theme}.svg`), svgs[theme]);
+}
+
+// Image URLs never change, so browsers keep showing a cached copy. Stamp them with a
+// content hash in the README: every new dashboard gets a new URL.
+const README = process.env.README ?? "README.md";
+if (README) {
+  const md = await readFile(README, "utf8");
+  const next = md.replace(/dashboard-(dark|light)\.svg(\?v=[0-9a-f]+)?/g, (_, theme) => {
+    const v = createHash("sha256").update(svgs[theme]).digest("hex").slice(0, 10);
+    return `dashboard-${theme}.svg?v=${v}`;
+  });
+  if (next !== md) await writeFile(README, next);
+}
 const st = streaks(data.days);
 console.log(
   JSON.stringify({
