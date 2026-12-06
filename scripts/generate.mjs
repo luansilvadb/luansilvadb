@@ -362,8 +362,7 @@ function render(data, theme) {
       <text x="${W - 22}" y="${y0 + 32}" class="small" text-anchor="end">${esc(summary)}</text>${cells}`);
   }
 
-  const H = 696 + 28;
-  parts.push(`<text x="${W / 2}" y="${H - 8}" class="small" text-anchor="middle">auto-generated daily from GitHub activity · public and private repos · times in ${esc(TZ)}</text>`);
+  const H = 696;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)} — GitHub activity dashboard">
 <style>
