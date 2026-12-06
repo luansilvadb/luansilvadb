@@ -74,18 +74,32 @@ async function fetchData() {
     )
   ).viewer.contributionsCollection;
 
-  // Repos with commits in the last 12 months, then their commit timestamps (default branch).
+  // Owned, non-fork repos (private ones too when the token can read them).
   const since = new Date(now - 365 * DAY);
-  const yearRepos = (
+  const owned = (
+    await gql(`{ viewer { repositories(first: 100, ownerAffiliations: OWNER, isFork: false) { nodes {
+      name isPrivate pushedAt owner { login }
+      languages(first: 10, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } } } } } }`)
+  ).viewer.repositories.nodes;
+  const seesPrivate = owned.some((r) => r.isPrivate);
+
+  // Repos to scan: owned repos pushed in the last 12 months, plus other people's repos with
+  // public contributions. (Per-repo contribution lists hide private repos from fine-grained
+  // tokens, so commit history is read directly.)
+  const yearContribRepos = (
     await gql(
       `query($from: DateTime!, $to: DateTime!) { viewer { contributionsCollection(from: $from, to: $to) {
-        commitContributionsByRepository(maxRepositories: 100) { repository { owner { login } name } } } } }`,
+        commitContributionsByRepository(maxRepositories: 100) { repository { owner { login } name isPrivate } } } } }`,
       { from: since.toISOString(), to: now.toISOString() },
     )
   ).viewer.contributionsCollection.commitContributionsByRepository.map((r) => r.repository);
+  const scan = new Map();
+  for (const r of [...owned.filter((r) => new Date(r.pushedAt) >= since), ...yearContribRepos])
+    scan.set(`${r.owner.login}/${r.name}`, { owner: r.owner.login, name: r.name, isPrivate: r.isPrivate });
 
-  const commitTimes = [];
-  for (const repo of yearRepos) {
+  // Commit history (default branch, authored by the viewer).
+  const commits = [];
+  for (const repo of scan.values()) {
     let after = null;
     for (let page = 0; page < 30; page++) {
       const d = await gql(
@@ -93,30 +107,47 @@ async function fetchData() {
           repository(owner: $owner, name: $name) { defaultBranchRef { target { ... on Commit {
             history(first: 100, since: $since, author: { id: $author }, after: $after) {
               pageInfo { hasNextPage endCursor } nodes { authoredDate } } } } } } }`,
-        { owner: repo.owner.login, name: repo.name, since: since.toISOString(), author: viewer.id, after },
+        { owner: repo.owner, name: repo.name, since: since.toISOString(), author: viewer.id, after },
       );
       const h = d.repository?.defaultBranchRef?.target?.history;
       if (!h) break;
-      for (const c of h.nodes) commitTimes.push(new Date(c.authoredDate));
+      for (const c of h.nodes) commits.push({ at: new Date(c.authoredDate), repo: repo.name, priv: repo.isPrivate });
       if (!h.pageInfo.hasNextPage) break;
       after = h.pageInfo.endCursor;
     }
   }
 
-  // Languages across owned, non-fork repos (bytes).
-  const repos = (
-    await gql(`{ viewer { repositories(first: 100, ownerAffiliations: OWNER, isFork: false) { nodes {
-      languages(first: 10, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } } } } } }`)
-  ).viewer.repositories.nodes;
+  // Languages across owned repos (bytes).
   const langs = new Map();
-  for (const r of repos)
+  for (const r of owned)
     for (const e of r.languages.edges) {
       const cur = langs.get(e.node.name) ?? { name: e.node.name, color: e.node.color ?? "#8b949e", size: 0 };
       cur.size += e.size;
       langs.set(e.node.name, cur);
     }
 
-  return { viewer, days, total, week, commitTimes, langs: [...langs.values()] };
+  // This week: from commit history when private repos are readable, else from contributions.
+  const weekStart = new Date(now - 7 * DAY);
+  let weekView;
+  if (seesPrivate) {
+    const per = new Map();
+    for (const c of commits)
+      if (c.at >= weekStart) {
+        const cur = per.get(c.repo) ?? { name: c.repo, priv: c.priv, count: 0 };
+        cur.count++;
+        per.set(c.repo, cur);
+      }
+    const repos = [...per.values()].sort((a, b) => b.count - a.count);
+    weekView = { commits: repos.reduce((a, r) => a + r.count, 0), repos, hidden: 0 };
+  } else {
+    const repos = week.commitContributionsByRepository
+      .map((r) => ({ name: r.repository.name, priv: r.repository.isPrivate, count: r.contributions.totalCount }))
+      .sort((a, b) => b.count - a.count);
+    weekView = { commits: week.totalCommitContributions, repos, hidden: week.restrictedContributionsCount };
+  }
+  weekView.prs = week.totalPullRequestContributions;
+
+  return { viewer, days, total, week: weekView, commitTimes: commits.map((c) => c.at), langs: [...langs.values()], seesPrivate };
 }
 
 // ---------- derived numbers ----------
@@ -204,11 +235,8 @@ function render(data, theme) {
   const sinceYear = firstDay ? firstDay.slice(0, 4) : "";
   const name = viewer.name || viewer.login;
   const updated = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short", day: "numeric", year: "numeric" }).format(now);
-  const activeWeek = week.totalCommitContributions + week.totalPullRequestContributions + week.restrictedContributionsCount > 0;
-  const weekRepos = week.commitContributionsByRepository
-    .map((r) => ({ name: r.repository.name, priv: r.repository.isPrivate, count: r.contributions.totalCount }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 5);
+  const activeWeek = week.commits + week.prs + week.hidden > 0;
+  const weekRepos = week.repos.slice(0, 5);
 
   const parts = [];
   const card = (x, y, w, h, _order, body) =>
@@ -235,11 +263,11 @@ function render(data, theme) {
       <text x="${x + 22}" y="212" class="small">${esc(sub)}</text>${extra}`);
   };
   const weekSub = [
-    `${n(week.totalPullRequestContributions)} PR${week.totalPullRequestContributions === 1 ? "" : "s"}`,
-    `${n(week.commitContributionsByRepository.length)} repo${week.commitContributionsByRepository.length === 1 ? "" : "s"}`,
+    `${n(week.prs)} PR${week.prs === 1 ? "" : "s"}`,
+    `${n(week.repos.length)} repo${week.repos.length === 1 ? "" : "s"}`,
   ];
-  if (week.restrictedContributionsCount) weekSub.push(`+${n(week.restrictedContributionsCount)} private`);
-  tile(0, "THIS WEEK", n(week.totalCommitContributions), week.totalCommitContributions === 1 ? "commit" : "commits", weekSub.join(" · "));
+  if (week.hidden) weekSub.push(`+${n(week.hidden)} private`);
+  tile(0, "THIS WEEK", n(week.commits), week.commits === 1 ? "commit" : "commits", weekSub.join(" · "));
   const bestSub = st.best.len ? `best ${st.best.len} · ${shortDay(st.best.start)} – ${shortDay(st.best.end)}, ${st.best.end.slice(0, 4)}` : "";
   tile(1, "STREAK", n(st.current), st.current === 1 ? "day" : "days", bestSub);
 
@@ -369,11 +397,12 @@ console.log(
   JSON.stringify({
     login: data.viewer.login,
     totalContributions: data.total,
+    seesPrivate: data.seesPrivate,
     week: {
-      commits: data.week.totalCommitContributions,
-      prs: data.week.totalPullRequestContributions,
-      restricted: data.week.restrictedContributionsCount,
-      repos: data.week.commitContributionsByRepository.map((r) => `${r.repository.name}${r.repository.isPrivate ? " (private)" : ""}:${r.contributions.totalCount}`),
+      commits: data.week.commits,
+      prs: data.week.prs,
+      hiddenPrivate: data.week.hidden,
+      repos: data.week.repos.map((r) => `${r.name}${r.priv ? " (private)" : ""}:${r.count}`),
     },
     streak: { current: st.current, best: st.best },
     rhythmCommits: data.commitTimes.length,
