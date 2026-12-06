@@ -1,0 +1,44 @@
+name: dashboard
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # daily, 03:17 in America/Sao_Paulo
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - scripts/**
+      - .github/workflows/dashboard.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Generate dashboard
+        run: node scripts/generate.mjs
+        env:
+          GH_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
+          TIMEZONE: America/Sao_Paulo
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: update dashboard"
+            git push
+          fi
