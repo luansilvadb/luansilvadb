@@ -102,13 +102,21 @@ async function fetchData() {
   for (const repo of scan.values()) {
     let after = null;
     for (let page = 0; page < 30; page++) {
-      const d = await gql(
-        `query($owner: String!, $name: String!, $since: GitTimestamp!, $author: ID!, $after: String) {
-          repository(owner: $owner, name: $name) { defaultBranchRef { target { ... on Commit {
-            history(first: 100, since: $since, author: { id: $author }, after: $after) {
-              pageInfo { hasNextPage endCursor } nodes { authoredDate } } } } } } }`,
-        { owner: repo.owner, name: repo.name, since: since.toISOString(), author: viewer.id, after },
-      );
+      let d;
+      try {
+        d = await gql(
+          `query($owner: String!, $name: String!, $since: GitTimestamp!, $author: ID!, $after: String) {
+            repository(owner: $owner, name: $name) { defaultBranchRef { target { ... on Commit {
+              history(first: 100, since: $since, author: { id: $author }, after: $after) {
+                pageInfo { hasNextPage endCursor } nodes { authoredDate } } } } } } }`,
+          { owner: repo.owner, name: repo.name, since: since.toISOString(), author: viewer.id, after },
+        );
+      } catch (err) {
+        // A repo deleted, renamed or out of the token's reach must not sink the whole run.
+        if (!String(err.message).includes("NOT_FOUND")) throw err;
+        console.warn(`skipped ${repo.owner}/${repo.name}: not found`);
+        break;
+      }
       const h = d.repository?.defaultBranchRef?.target?.history;
       if (!h) break;
       for (const c of h.nodes) commits.push({ at: new Date(c.authoredDate), repo: repo.name, priv: repo.isPrivate });
