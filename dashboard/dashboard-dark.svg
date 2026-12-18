@@ -23,10 +23,10 @@
     <circle cx="690" cy="40" r="4" fill="#3fb950"/>
     <circle cx="690" cy="40" r="4" fill="#3fb950" class="pulse"/>
     <text x="700" y="44" class="sub">active this week</text>
-    <text x="812" y="72" class="small" text-anchor="end">updated Dec 17, 2026</text></g>
+    <text x="812" y="72" class="small" text-anchor="end">updated Dec 18, 2026</text></g>
 <g><rect x="0.5" y="112.5" width="268.3333333333333" height="119" rx="12" fill="#161b22" stroke="#30363d"/>
       <text x="22" y="140" class="label">THIS WEEK</text>
-      <text x="22" y="184" class="big">166<tspan class="unit" dx="6">commits</tspan></text>
+      <text x="22" y="184" class="big">120<tspan class="unit" dx="6">commits</tspan></text>
       <text x="22" y="212" class="small">7 PRs · 4 repos</text></g>
 <g><rect x="285.8333333333333" y="112.5" width="268.3333333333333" height="119" rx="12" fill="#161b22" stroke="#30363d"/>
       <text x="307.3333333333333" y="140" class="label">STREAK</text>
@@ -34,31 +34,31 @@
       <text x="307.3333333333333" y="212" class="small">best 18 · Nov 30 – Dec 17, 2026</text></g>
 <g><rect x="571.1666666666666" y="112.5" width="268.3333333333333" height="119" rx="12" fill="#161b22" stroke="#30363d"/>
       <text x="592.6666666666666" y="140" class="label">CONTRIBUTIONS</text>
-      <path d="M718.0 165.0 L720.0 183.8 L721.9 186.0 L723.9 185.5 L725.8 186.0 L727.8 186.0 L729.8 186.0 L731.7 186.0 L733.7 186.0 L735.6 186.0 L737.6 186.0 L739.6 186.0 L741.5 186.0 L743.5 186.0 L745.5 186.0 L747.4 185.1 L749.4 186.0 L751.3 186.0 L753.3 186.0 L755.3 186.0 L757.2 186.0 L759.2 186.0 L761.1 186.0 L763.1 186.0 L765.1 186.0 L767.0 186.0 L769.0 186.0 L770.9 185.5 L772.9 181.4 L774.9 176.4 L776.8 181.2 L778.8 185.7 L780.7 182.8 L782.7 182.5 L784.7 186.0 L786.6 186.0 L788.6 186.0 L790.5 186.0 L792.5 186.0 L794.5 186.0 L796.4 185.9 L798.4 186.0 L800.4 178.0 L802.3 179.5 L804.3 165.1 L806.2 166.3 L808.2 167.1 L810.2 172.1 L812.1 174.6 L814.1 173.7 L816.0 154.0 L818.0 169.4 L818.0 186 L718 186 Z" fill="#3fb950" opacity=".12"/>
-      <path d="M718.0 165.0 L720.0 183.8 L721.9 186.0 L723.9 185.5 L725.8 186.0 L727.8 186.0 L729.8 186.0 L731.7 186.0 L733.7 186.0 L735.6 186.0 L737.6 186.0 L739.6 186.0 L741.5 186.0 L743.5 186.0 L745.5 186.0 L747.4 185.1 L749.4 186.0 L751.3 186.0 L753.3 186.0 L755.3 186.0 L757.2 186.0 L759.2 186.0 L761.1 186.0 L763.1 186.0 L765.1 186.0 L767.0 186.0 L769.0 186.0 L770.9 185.5 L772.9 181.4 L774.9 176.4 L776.8 181.2 L778.8 185.7 L780.7 182.8 L782.7 182.5 L784.7 186.0 L786.6 186.0 L788.6 186.0 L790.5 186.0 L792.5 186.0 L794.5 186.0 L796.4 185.9 L798.4 186.0 L800.4 178.0 L802.3 179.5 L804.3 165.1 L806.2 166.3 L808.2 167.1 L810.2 172.1 L812.1 174.6 L814.1 173.7 L816.0 154.0 L818.0 169.4" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M718.0 163.9 L720.0 185.1 L721.9 186.0 L723.9 185.5 L725.8 186.0 L727.8 186.0 L729.8 186.0 L731.7 186.0 L733.7 186.0 L735.6 186.0 L737.6 186.0 L739.6 186.0 L741.5 186.0 L743.5 186.0 L745.5 186.0 L747.4 185.1 L749.4 186.0 L751.3 186.0 L753.3 186.0 L755.3 186.0 L757.2 186.0 L759.2 186.0 L761.1 186.0 L763.1 186.0 L765.1 186.0 L767.0 186.0 L769.0 186.0 L770.9 185.5 L772.9 173.7 L774.9 184.2 L776.8 181.1 L778.8 185.9 L780.7 182.8 L782.7 182.5 L784.7 186.0 L786.6 186.0 L788.6 186.0 L790.5 186.0 L792.5 186.0 L794.5 186.0 L796.4 185.9 L798.4 186.0 L800.4 176.7 L802.3 165.4 L804.3 178.5 L806.2 164.7 L808.2 170.1 L810.2 170.0 L812.1 176.2 L814.1 171.7 L816.0 154.0 L818.0 173.7 L818.0 186 L718 186 Z" fill="#3fb950" opacity=".12"/>
+      <path d="M718.0 163.9 L720.0 185.1 L721.9 186.0 L723.9 185.5 L725.8 186.0 L727.8 186.0 L729.8 186.0 L731.7 186.0 L733.7 186.0 L735.6 186.0 L737.6 186.0 L739.6 186.0 L741.5 186.0 L743.5 186.0 L745.5 186.0 L747.4 185.1 L749.4 186.0 L751.3 186.0 L753.3 186.0 L755.3 186.0 L757.2 186.0 L759.2 186.0 L761.1 186.0 L763.1 186.0 L765.1 186.0 L767.0 186.0 L769.0 186.0 L770.9 185.5 L772.9 173.7 L774.9 184.2 L776.8 181.1 L778.8 185.9 L780.7 182.8 L782.7 182.5 L784.7 186.0 L786.6 186.0 L788.6 186.0 L790.5 186.0 L792.5 186.0 L794.5 186.0 L796.4 185.9 L798.4 186.0 L800.4 176.7 L802.3 165.4 L804.3 178.5 L806.2 164.7 L808.2 170.1 L810.2 170.0 L812.1 176.2 L814.1 171.7 L816.0 154.0 L818.0 173.7" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linejoin="round"/>
       <text x="592.6666666666666" y="184" class="big">1,897</text>
       <text x="592.6666666666666" y="212" class="small">since Feb 2022 · 52-week trend</text></g>
 <g><rect x="0.5" y="248.5" width="411" height="195" rx="12" fill="#161b22" stroke="#30363d"/><text x="22" y="280" class="label">RIGHT NOW · LAST 7 DAYS</text>
-        <text x="22" y="318" class="repo">mostratela</text>
-        <text x="188" y="318" class="tag" text-anchor="end">private</text>
+        <text x="22" y="318" class="repo">frametune</text>
+        
         <rect x="200" y="308" width="142" height="8" rx="4" fill="#21262d"/>
         <rect x="200" y="308" width="142.0" height="8" rx="4" fill="#3fb950"/>
-        <text x="390" y="318" class="num" text-anchor="end">63</text>
-        <text x="22" y="344" class="repo">frametune</text>
+        <text x="390" y="318" class="num" text-anchor="end">46</text>
+        <text x="22" y="344" class="repo">prompt-engineer</text>
         
         <rect x="200" y="334" width="142" height="8" rx="4" fill="#21262d"/>
-        <rect x="200" y="334" width="103.7" height="8" rx="4" fill="#3fb950"/>
-        <text x="390" y="344" class="num" text-anchor="end">46</text>
-        <text x="22" y="370" class="repo">prompt-engineer</text>
+        <rect x="200" y="334" width="117.3" height="8" rx="4" fill="#3fb950"/>
+        <text x="390" y="344" class="num" text-anchor="end">38</text>
+        <text x="22" y="370" class="repo">orquestrador</text>
         
         <rect x="200" y="360" width="142" height="8" rx="4" fill="#21262d"/>
-        <rect x="200" y="360" width="85.7" height="8" rx="4" fill="#3fb950"/>
-        <text x="390" y="370" class="num" text-anchor="end">38</text>
-        <text x="22" y="396" class="repo">orquestrador</text>
-        
+        <rect x="200" y="360" width="58.7" height="8" rx="4" fill="#3fb950"/>
+        <text x="390" y="370" class="num" text-anchor="end">19</text>
+        <text x="22" y="396" class="repo">mostratela</text>
+        <text x="188" y="396" class="tag" text-anchor="end">private</text>
         <rect x="200" y="386" width="142" height="8" rx="4" fill="#21262d"/>
-        <rect x="200" y="386" width="42.8" height="8" rx="4" fill="#3fb950"/>
-        <text x="390" y="396" class="num" text-anchor="end">19</text></g>
+        <rect x="200" y="386" width="52.5" height="8" rx="4" fill="#3fb950"/>
+        <text x="390" y="396" class="num" text-anchor="end">17</text></g>
 <g><rect x="428.5" y="248.5" width="411" height="195" rx="12" fill="#161b22" stroke="#30363d"/><text x="450" y="280" class="label">LANGUAGES · ALL REPOS</text>
       <clipPath id="lb-dark"><rect x="450" y="300" width="368" height="10" rx="5"/></clipPath>
       <g clip-path="url(#lb-dark)"><rect x="450.0" y="300" width="150.0" height="10" fill="#dea584"/><rect x="602.0" y="300" width="143.3" height="10" fill="#3178c6"/><rect x="747.2" y="300" width="41.3" height="10" fill="#f1e05a"/><rect x="790.6" y="300" width="14.1" height="10" fill="#3572A5"/><rect x="806.7" y="300" width="1.9" height="10" fill="#e34c26"/><rect x="810.5" y="300" width="1.8" height="10" fill="#663399"/><rect x="814.4" y="300" width="1.6" height="10" fill="#8b949e"/></g><circle cx="455" cy="340" r="5" fill="#dea584"/>
