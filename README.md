@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./dashboard/dashboard-dark.svg?v=3b995b5939">
-  <source media="(prefers-color-scheme: light)" srcset="./dashboard/dashboard-light.svg?v=7a87629c65">
-  <img alt="Luan Silva — GitHub activity dashboard: this week, streak, contributions, active repos, languages and coding rhythm" src="./dashboard/dashboard-dark.svg?v=3b995b5939" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./dashboard/dashboard-dark.svg?v=740ae68e57">
+  <source media="(prefers-color-scheme: light)" srcset="./dashboard/dashboard-light.svg?v=c0720bebe7">
+  <img alt="Luan Silva — GitHub activity dashboard: this week, streak, contributions, active repos, languages and coding rhythm" src="./dashboard/dashboard-dark.svg?v=740ae68e57" width="100%">
 </picture>
 
 <p align="right">
